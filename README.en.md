@@ -22,9 +22,12 @@ Collect input → Build runtime Profile → Research target JDs & top-tier resum
 samples → Deconstruct JD requirements → Extract experience anchors →
 Inference-based packaging → Role-specific rewriting → Apply standard layout
 template → Logic / hiring / layout audits + mock-interview rehearsal → Deliver
+→ Auto-generate a personalized interview study pack
 ```
 
 **Goal: get the interview, and survive it.** Packaging is allowed — but every packaged claim must trace back to a real experience anchor and survive two rounds of interviewer follow-up.
+
+**Bonus: a personalized interview study pack**, auto-generated right after resume delivery (overview + per-project one-pager / number-methodology table / deep-dive Q&A). The pack structure is assembled at runtime from three layers — universal skeleton + role-specific documents (product / engineer / data / algorithm / design / ops / sales / marketing) + JD-customized Q&A — so it adapts to any person and any role. The user studies it to master every project before the interview.
 
 # How It Works
 
@@ -55,6 +58,14 @@ Five general inference patterns are built in: module-completeness (did A ⇒ nec
 
 Logic audit (inference chains hold, numbers have a tellable methodology, no contradictions), hiring audit (JD coverage and gaps), layout audit (template checklist), then a simulated 30-minute interview that produces the **packaging ledger** — the anchor → inference → rationale → interview script for every claim. The ledger ships with the resume as pre-interview preparation material.
 
+## 5. Layout template & photo
+
+Default template A: dense single-column. A **photo goes in the top-right corner** of the personal-info section: reuse the photo found in the user's uploaded materials if present; otherwise ask the user to provide one (a placeholder box is used until then).
+
+## 6. Interview study pack (auto-generated)
+
+Right after resume delivery, the skill auto-generates `面试教材/<role>/`: a `00_总览` (project weights, study path, unified talking points) plus per-project universal skeletons (one-pager / number-methodology table / deep-dive Q&A), role-specific documents chosen by role family, and Q&A groups customized from the target JD. Every project must answer "how does this relate to the target role". The pack is study material for the candidate, not for the interviewer.
+
 # Repository Structure
 
 ```text
@@ -64,22 +75,25 @@ resume-packaging-skill/
 ├── LICENSE                            # MIT
 └── skills/
     └── resume-sample-replica/         # the skill, self-contained
-        ├── SKILL.md                   # main instructions (12-step pipeline)
+        ├── SKILL.md                   # main instructions (13-step pipeline)
         ├── README.md                  # skill-level docs (Chinese)
         ├── references/
         │   ├── profile-schema.md      # Runtime Profile fields + role-family mapping
-        │   ├── sample-replica-spec.md # Layout template A: dense single-column spec
+        │   ├── sample-replica-spec.md # Layout template A: dense single-column spec (incl. photo rule)
         │   ├── writing-packaging-rubric.md  # packaging, inference chains, audits
+        │   ├── interview-pack-spec.md # interview study pack spec (3-layer runtime generation)
         │   └── domain-packs/
         │       └── ai-agent/          # optional domain pack: AI PM / Agent roles
         │           ├── role-matrix.md
         │           └── review-standard.md
         ├── examples/
-        │   └── ai-agent-profile.example.md  # example profile (anonymized, NOT a default)
+        │   ├── ai-agent-profile.example.md      # example profile (anonymized, NOT a default)
+        │   └── interview-pack-product-example.md # product-role pack config (example)
         └── templates/
-            ├── runtime-profile-template.md  # per-task Profile form
+            ├── runtime-profile-template.md  # per-task Profile form (incl. photo field)
             ├── package-ledger-template.md   # anchor & packaging ledger
-            └── jd-analysis-template.md      # JD decomposition table
+            ├── jd-analysis-template.md      # JD decomposition table
+            └── interview-pack-template.md   # interview pack per-project template
 ```
 
 # Installation
@@ -125,13 +139,14 @@ and my real experience (......).
 First build a runtime Profile and echo the summary; then research 5-8 target
 JDs and 2-4 top-tier resume samples in the same track; extract my real
 experience anchors; package them with rigorous inference chains to maximize
-JD fit; apply the dense single-column template within the agreed page/word
-budget; run logic/hiring/layout audits plus a mock-interview rehearsal; deliver
-the Word file, Markdown, and the packaging ledger (inference basis and
-interview scripts for every claim).
+JD fit; apply the dense single-column template (photo in the top-right corner
+— reuse one from my materials, or remind me to provide it) within the agreed
+page/word budget; run logic/hiring/layout audits plus a mock-interview
+rehearsal; deliver the Word file, Markdown, the packaging ledger, and
+auto-generate my personalized interview study pack.
 ```
 
-Trigger words that match this skill: 写简历、改简历、简历包装、简历优化、简历 Review、投递简历、JD 拆解、岗位匹配、项目经历改写、简历量化 (plus backend / data / ops / fresh-grad resume variants).
+Trigger words that match this skill: 写简历、改简历、简历包装、简历优化、简历 Review、投递简历、JD 拆解、岗位匹配、项目经历改写、简历量化、面试教材、面试配套材料、面试准备、面试复习资料 (plus backend / data / ops / fresh-grad resume variants).
 
 # Compatibility
 

@@ -14,6 +14,7 @@
 
 - versions（几份 + 每份定位）：
 - template（版式模板，默认 template-a）：
+- photo（照片：资料中有/用户提供/待提供）：
 - pages（页数上限，默认 2）：
 - word_budget（字数口径）：
 - project_order（项目排序）：
@@ -37,5 +38,6 @@
 - 目标：<target_role>，<role_family> 类型
 - 产出：<versions>
 - 版式：<template>，<pages> 页，字数口径 <word_budget>
+- 照片：<photo 状态>
 - 项目排序：<project_order>
 - 待确认：<关键事实缺口>
