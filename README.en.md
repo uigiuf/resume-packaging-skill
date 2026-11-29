@@ -1,162 +1,101 @@
 # Resume Packaging Engine (resume-sample-replica)
 
-> A universal resume packaging skill for AI agents: turn anyone's rough resume + real experience + target job into an interview-ready, JD-aligned resume — via real market research and rigorous, traceable packaging.
+> A universal, gate-enforced resume packaging skill for AI agents — engineered so both frontier and lightweight models execute it deterministically step-by-step: live recent JD research (Boss直聘 prioritized, no resume-sample scraping), ledger-first four-part inference packaging, exact single-column layout specs (Word/Markdown), hard-fail audits + mock-interview rehearsal, and an auto-generated interview study pack.
 >
-> 中文主说明：[README.md](./README.md)。Skill 指令、模板与参考细则均为中文（面向中文简历场景），跨工具通用。
+> 中文主说明：[README.md](./README.md). Skill instructions, templates, and references are written in Chinese for the Chinese job market.
 
 [![Agent Skills](https://img.shields.io/badge/Agent%20Skills-compatible-blue)](https://agentskills.io)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](./LICENSE)
 
 # What It Does
 
-This skill is a complete **"resume reverse-engineering and packaging engine"**, not a template filler. Given three inputs from anyone:
+Given three inputs from any candidate:
+1. Their current resume (even a rough one),
+2. Their real internship / work / project experience (spoken or local materials),
+3. Their target role & city (plus optional target JD),
 
-1. their current resume (even a terrible one),
-2. their real internship / work / project experience (spoken or as materials),
-3. a target role or JD (or just "the kind of job I want"),
-
-it automatically runs:
-
-```text
-Collect input → Build runtime Profile → Research target JDs & top-tier resume
-samples → Deconstruct JD requirements → Extract experience anchors →
-Inference-based packaging → Role-specific rewriting → Apply standard layout
-template → Logic / hiring / layout audits + mock-interview rehearsal → Deliver
-→ Auto-generate a personalized interview study pack
-```
-
-**Goal: get the interview, and survive it.** Packaging is allowed — but every packaged claim must trace back to a real experience anchor and survive two rounds of interviewer follow-up.
-
-**Bonus: a personalized interview study pack**, auto-generated right after resume delivery (overview + per-project one-pager / number-methodology table / deep-dive Q&A). The pack structure is assembled at runtime from three layers — universal skeleton + role-specific documents (product / engineer / data / algorithm / design / ops / sales / marketing) + JD-customized Q&A — so it adapts to any person and any role. The user studies it to master every project before the interview.
-
-# How It Works
-
-## 1. Runtime Profile (no hard-coded assumptions)
-
-Every task starts by extracting a *Runtime Profile* from the user's input: target role, role family (product / engineer / data / algorithm / design / ops / sales / marketing), number of versions, page & word budgets, template, project ordering, packaging boundaries. Nothing is preset. A short profile summary is echoed back to the user for correction before generation.
-
-## 2. Real market research
-
-The skill researches 5–8 recent JDs (official career pages preferred) and 2–4 top-tier resume samples in the same track. JD keywords become the "translation vocabulary" used for packaging.
-
-## 3. Experience anchors + inference chains (the core mechanism)
-
-Every packaged bullet must follow a four-part inference chain:
+the skill runs a **5-phase, 4-gate pipeline**:
 
 ```text
-Anchor (what the person really did)
-  → Inference (what the resume says)
-    → Logical rationale (why the inference holds, industry-general logic)
-      → Interview script (how to defend it when asked)
+Phase A: Collect inputs → Build Runtime Profile (GATE 1)
+Phase B: Live recent JD research (Boss直聘 first, NO resume-sample scraping, GATE 2 anti-hallucination gate) → Cross-JD frequency analysis
+Phase C: Extract experience anchors → Build four-part Packaging Ledger first (GATE 3 ledger-before-prose gate)
+Phase D: Role-tailored rewriting & anti-AI-cliché cleanup → Exact Template A layout (Word/Markdown) → 100-pt + 6 Hard-Fail Audit & 30-min mock-interview rehearsal (GATE 4 rework gate) → Deliver
+Phase E: Auto-generate a personalized Interview Study Pack synced 100% with the Packaging Ledger
 ```
 
-Five general inference patterns are built in: module-completeness (did A ⇒ necessarily did B), responsibility-extension (role ⇒ adjacent duties), magnitude-rationalization (process ⇒ defensible quantified results), terminology-translation (plain words ⇒ industry language), and value-elevation (what was done ⇒ business value).
+**Single goal: maximize interview invitations and ensure every claim survives two rounds of interviewer follow-up.**
 
-**Quality line: can the candidate still explain it after two rounds of follow-up?** Anything that collapses gets rewritten or downgraded — never fabricated from nothing.
+# Core Mechanisms
 
-## 4. Triple audit + mock-interview rehearsal
+## 1. Runtime Profile + Experience-Based Page Defaults
+Nothing is hard-coded. Each task starts with a Runtime Profile summary echoed to the user: **fresh grads / 0–3 years default to 1 full page (85–98% filled); 3+ years default to 2 pages (page 2 ≥ 75% filled — zero sparse trailing pages)**.
 
-Logic audit (inference chains hold, numbers have a tellable methodology, no contradictions), hiring audit (JD coverage and gaps), layout audit (template checklist), then a simulated 30-minute interview that produces the **packaging ledger** — the anchor → inference → rationale → interview script for every claim. The ledger ships with the resume as pre-interview preparation material.
+## 2. Anti-Hallucination Live JD Research (Boss直聘 First, No Resume Samples)
+- **Drops noisy "resume sample research"** completely and focuses 100% on 5–8 recent real JDs.
+- **3-Tier Acquisition & Fallback Protocol**: User's target JD (primary benchmark) → Tier 1 Boss直聘 recent postings → Tier 2 official career pages & public job boards when hitting login/anti-bot walls (never bypass CAPTCHAs) → Tier 3 **hard STOP** if fewer than 3 real JDs are obtained (never fabricate JDs from memory; ask the user to paste 3–5 Boss直聘 JDs).
+- **Evidence Gate (GATE 2)**: Every recorded JD must include company, role, platform, real URL (or "user-provided"), date, and ≥2 verbatim excerpts, followed by cross-JD keyword frequency analysis (6–10 P0 target keywords).
 
-## 5. Layout template & photo
+## 3. Ledger-First Four-Part Inference Chains + Unified 3-Tier Number Tags
+Every packaged claim must pass GATE 3 in `03_经历锚点与包装台账.md` before writing resume prose:
 
-Default template A: dense single-column. A **photo goes in the top-right corner** of the personal-info section: reuse the photo found in the user's uploaded materials if present; otherwise ask the user to provide one (a placeholder box is used until then).
+```text
+Anchor (real action) → Inference (resume wording) → Logical rationale (no leaps) → Interview script (defends 2 follow-up rounds)
+```
 
-## 6. Interview study pack (auto-generated)
+All numbers across the ledger and interview pack use three consistent tags: `[实证]` (verified), `[推断-已备口径]` (reasonable estimate with methodology for user confirmation), and `[待用户补数]` (cannot be estimated; never fabricated).
 
-Right after resume delivery, the skill auto-generates `面试教材/<role>/`: a `00_总览` (project weights, study path, unified talking points) plus per-project universal skeletons (one-pager / number-methodology table / deep-dive Q&A), role-specific documents chosen by role family, and Q&A groups customized from the target JD. Every project must answer "how does this relate to the target role". The pack is study material for the candidate, not for the interviewer.
+## 4. Exact, Executable Layout Spec (Template A: Dense Single-Column + Photo)
+Eliminates ambiguous layout advice with concrete DOCX parameters covering all 6 modules (borderless 2-column header with 25×35mm top-right photo or placeholder box, education, categorized skills, single- vs. multi-track work/internship layout, project experience, optional open-source/awards), exact margins/fonts/pt sizes/line spacing, true Word bottom-border section lines (no manual `━━━`), right-aligned tab stops for dates, and zero decorative emojis. Prefers `office-docx` when installed and falls back cleanly to `python-docx`.
+
+## 5. Anti-AI-Cliché Cleanup + 6 Hard-Fail Audit Gates + 30-Min Rehearsal
+Includes an explicit blacklist of hollow AI clichés with concrete rewrites, a 100-point rubric, 6 Hard-Fail conditions (fabricated entities, broken inference chains, ungrounded numbers, AI clichés/copied JD skills, broken pagination/layout, skipped JD research), and mandatory rework whenever score < 85 or any Hard Fail triggers.
+
+## 6. Auto-Generated Interview Study Pack
+Automatically produces `面试教材/<role>/` after resume delivery: overview + per-project one-pager, number-methodology table, role-specific docs, and JD-customized four-layer Q&A, 100% synced with the Packaging Ledger.
 
 # Repository Structure
 
 ```text
 resume-packaging-skill/
-├── README.md                          # main README (Chinese)
-├── README.en.md                       # this file (English)
+├── README.md                          # Main README (Chinese)
+├── README.en.md                       # This file
 ├── LICENSE                            # MIT
 └── skills/
-    └── resume-sample-replica/         # the skill, self-contained
-        ├── SKILL.md                   # main instructions (13-step pipeline)
-        ├── README.md                  # skill-level docs (Chinese)
+    └── resume-sample-replica/         # Self-contained skill folder
+        ├── SKILL.md                   # Main instructions (5 phases, 11 steps, 4 gates)
+        ├── README.md                  # Skill-level docs (Chinese)
         ├── references/
-        │   ├── profile-schema.md      # Runtime Profile fields + role-family mapping
-        │   ├── sample-replica-spec.md # Layout template A: dense single-column spec (incl. photo rule)
-        │   ├── writing-packaging-rubric.md  # packaging, inference chains, audits
-        │   ├── interview-pack-spec.md # interview study pack spec (3-layer runtime generation)
+        │   ├── profile-schema.md      # Runtime Profile schema, page defaults, role skeletons
+        │   ├── sample-replica-spec.md # Exact Template A layout & DOCX spec
+        │   ├── writing-packaging-rubric.md  # Inference patterns, number tags, anti-AI blacklist, audits
+        │   ├── interview-pack-spec.md # 3-layer interview study pack spec
         │   └── domain-packs/
-        │       └── ai-agent/          # optional domain pack: AI PM / Agent roles
-        │           ├── role-matrix.md
-        │           └── review-standard.md
+        │       └── ai-agent/          # Optional reference pack (never replaces live JD research)
         ├── examples/
-        │   ├── ai-agent-profile.example.md      # example profile (anonymized, NOT a default)
-        │   └── interview-pack-product-example.md # product-role pack config (example)
+        │   ├── ai-agent-profile.example.md
+        │   └── interview-pack-product-example.md
         └── templates/
-            ├── runtime-profile-template.md  # per-task Profile form (incl. photo field)
-            ├── package-ledger-template.md   # anchor & packaging ledger
-            ├── jd-analysis-template.md      # JD decomposition table
-            └── interview-pack-template.md   # interview pack per-project template
+            ├── runtime-profile-template.md
+            ├── jd-analysis-template.md
+            ├── package-ledger-template.md
+            └── interview-pack-template.md
 ```
 
 # Installation
 
-The skill is a standard Agent Skill folder (`SKILL.md` with YAML frontmatter). Install by copying `skills/resume-sample-replica/` into your tool's skills directory.
-
-### Claude Code / Claude.ai
+Copy `skills/resume-sample-replica/` into your agent tool's skills directory (keeping all subfolders intact):
 
 ```bash
 git clone https://github.com/uigiuf/resume-packaging-skill.git
-mkdir -p ~/.claude/skills
-cp -R resume-packaging-skill/skills/resume-sample-replica ~/.claude/skills/
+# Claude Code:   mkdir -p ~/.claude/skills && cp -R resume-packaging-skill/skills/resume-sample-replica ~/.claude/skills/
+# Codex:         mkdir -p ~/.codex/skills  && cp -R resume-packaging-skill/skills/resume-sample-replica ~/.codex/skills/
+# DSH:           mkdir -p ~/.dsh/skills    && cp -R resume-packaging-skill/skills/resume-sample-replica ~/.dsh/skills/
 ```
-
-### Codex
-
-```bash
-git clone https://github.com/uigiuf/resume-packaging-skill.git
-mkdir -p ~/.codex/skills
-cp -R resume-packaging-skill/skills/resume-sample-replica ~/.codex/skills/
-```
-
-### DeepSeek Harness (DSH)
-
-```bash
-git clone https://github.com/uigiuf/resume-packaging-skill.git
-mkdir -p ~/.dsh/skills
-cp -R resume-packaging-skill/skills/resume-sample-replica ~/.dsh/skills/
-```
-
-Keep the `references/`, `templates/`, `examples/`, and `domain-packs/` subfolders intact — the skill loads them on demand.
-
-# Usage
-
-Just describe your situation in natural language:
-
-```text
-调用 resume-sample-replica / Use the resume-sample-replica skill.
-
-I want to apply for <target role> (JD link: ...). Here is my messy old resume
-and my real experience (......).
-
-First build a runtime Profile and echo the summary; then research 5-8 target
-JDs and 2-4 top-tier resume samples in the same track; extract my real
-experience anchors; package them with rigorous inference chains to maximize
-JD fit; apply the dense single-column template (photo in the top-right corner
-— reuse one from my materials, or remind me to provide it) within the agreed
-page/word budget; run logic/hiring/layout audits plus a mock-interview
-rehearsal; deliver the Word file, Markdown, the packaging ledger, and
-auto-generate my personalized interview study pack.
-```
-
-Trigger words that match this skill: 写简历、改简历、简历包装、简历优化、简历 Review、投递简历、JD 拆解、岗位匹配、项目经历改写、简历量化、面试教材、面试配套材料、面试准备、面试复习资料 (plus backend / data / ops / fresh-grad resume variants).
-
-# Compatibility
-
-- Frontmatter follows the Agent Skills convention (`name` + `description`); the extra `whenToUse` field is used by DSH and ignored by other tools.
-- Skill instructions and references are written in Chinese, targeting Chinese-language resumes and job markets. The pipeline itself is role- and industry-agnostic.
-- Word output is produced via the `office-docx` skill in tools that provide it; Markdown is always delivered.
 
 # Disclaimer
 
-The skill researches publicly available job postings and resume samples for benchmarking and wording guidance only; job posts may expire and must be re-verified against official career pages before applying. All packaged content must be based on the user's own real experience anchors, and the user is responsible for the final content of their resume.
+Live JD research is solely for capability benchmarking and wording calibration; verify live posting status on official career pages before applying. All packaged content must stay anchored to the user's real experience, and the user owns final responsibility for their resume.
 
 # License
 
