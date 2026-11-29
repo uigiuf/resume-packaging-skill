@@ -1,90 +1,84 @@
-# Resume Packaging Engine (resume-sample-replica)
+# 通用简历包装引擎（resume-sample-replica）
 
-> A universal resume packaging skill for AI agents: turn anyone's rough resume + real experience + target job into an interview-ready, JD-aligned resume — via real market research and rigorous, traceable packaging.
+> 面向 AI Agent 的通用简历包装 Skill：任何人只要提供旧简历 + 真实经历 + 目标岗位，AI 就会调研真实 JD、提取经历锚点、做逻辑严密的推断包装，产出面试导向的高贴合简历。
 >
-> 中文说明见 [README.zh.md](./README.zh.md)。Skill 指令、模板与参考细则均为中文（面向中文简历场景），跨工具通用。
+> English version: [README.en.md](./README.en.md)
 
 [![Agent Skills](https://img.shields.io/badge/Agent%20Skills-compatible-blue)](https://agentskills.io)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](./LICENSE)
 
-# What It Does
+# 它能做什么
 
-This skill is a complete **"resume reverse-engineering and packaging engine"**, not a template filler. Given three inputs from anyone:
+不是模板套版器，而是一套完整的「简历逆向工程与包装引擎」。输入三样东西：
 
-1. their current resume (even a terrible one),
-2. their real internship / work / project experience (spoken or as materials),
-3. a target role or JD (or just "the kind of job I want"),
+1. 现在的简历（再烂也行）；
+2. 真实的实习/工作/项目经历（口述或材料）；
+3. 想投的岗位或 JD（或者「我想找什么样的工作」）。
 
-it automatically runs:
-
-```text
-Collect input → Build runtime Profile → Research target JDs & top-tier resume
-samples → Deconstruct JD requirements → Extract experience anchors →
-Inference-based packaging → Role-specific rewriting → Apply standard layout
-template → Logic / hiring / layout audits + mock-interview rehearsal → Deliver
-```
-
-**Goal: get the interview, and survive it.** Packaging is allowed — but every packaged claim must trace back to a real experience anchor and survive two rounds of interviewer follow-up.
-
-# How It Works
-
-## 1. Runtime Profile (no hard-coded assumptions)
-
-Every task starts by extracting a *Runtime Profile* from the user's input: target role, role family (product / engineer / data / algorithm / design / ops / sales / marketing), number of versions, page & word budgets, template, project ordering, packaging boundaries. Nothing is preset. A short profile summary is echoed back to the user for correction before generation.
-
-## 2. Real market research
-
-The skill researches 5–8 recent JDs (official career pages preferred) and 2–4 top-tier resume samples in the same track. JD keywords become the "translation vocabulary" used for packaging.
-
-## 3. Experience anchors + inference chains (the core mechanism)
-
-Every packaged bullet must follow a four-part inference chain:
+自动执行：
 
 ```text
-Anchor (what the person really did)
-  → Inference (what the resume says)
-    → Logical rationale (why the inference holds, industry-general logic)
-      → Interview script (how to defend it when asked)
+收集输入 → 建运行时 Profile → 调研对标 JD 与优质简历样例
+→ 拆解 JD → 提取经历锚点 → 通用推断包装 → 岗位化改写
+→ 套用标准模板 → 逻辑/招聘/排版审计 + 面试追问预演 → 交付
 ```
 
-Five general inference patterns are built in: module-completeness (did A ⇒ necessarily did B), responsibility-extension (role ⇒ adjacent duties), magnitude-rationalization (process ⇒ defensible quantified results), terminology-translation (plain words ⇒ industry language), and value-elevation (what was done ⇒ business value).
+**目标：拿到面试，并在面试中讲得圆。** 包装被允许——但每一条包装都必须能回溯到真实经历锚点，且扛得住面试官两轮追问。
 
-**Quality line: can the candidate still explain it after two rounds of follow-up?** Anything that collapses gets rewritten or downgraded — never fabricated from nothing.
+# 核心机制
 
-## 4. Triple audit + mock-interview rehearsal
+## 1. 运行时 Profile（不写死任何假设）
 
-Logic audit (inference chains hold, numbers have a tellable methodology, no contradictions), hiring audit (JD coverage and gaps), layout audit (template checklist), then a simulated 30-minute interview that produces the **packaging ledger** — the anchor → inference → rationale → interview script for every claim. The ledger ships with the resume as pre-interview preparation material.
+每次任务先抽取运行时 Profile：目标岗位、岗位类型（产品/研发/数据/算法/设计/运营/销售/市场）、版本数、页数字数、模板、项目排序、包装边界。生成前先回显摘要给用户纠偏。
 
-# Repository Structure
+## 2. 真实市场调研
+
+调研 5–8 个近期真实 JD（优先官方招聘页）+ 2–4 份同赛道优质简历样例。JD 关键词成为包装的「翻译词汇表」。
+
+## 3. 经历锚点 + 推断链（核心机制）
+
+每条包装走四段式推断链：
+
+```text
+锚点（真实做过什么）→ 推断（简历上写什么）→ 逻辑理由（为什么成立）→ 面试口径（被追问怎么答）
+```
+
+内置五种通用推断模式：模块完整性（做了 A 必然做 B）、职责扩展（岗位→上下游环节）、量级合理化（过程→有口径的量化结果）、术语翻译（土话→行业语言）、价值升维（做了什么→业务价值）。
+
+**质量线：面试追问两轮仍能自圆其说。** 讲不圆的回退重写，绝不凭空捏造。
+
+## 4. 三重审计 + 面试追问预演
+
+逻辑审计（推断链成立、数字有口径、无矛盾）、招聘审计（JD 命中与差距）、排版审计（模板验收清单），再模拟 30 分钟面试追问预演，产出**包装台账**（每条包装的推断依据与面试口径），随简历一起交付，是拿面试后的保命材料。
+
+# 目录结构
 
 ```text
 resume-packaging-skill/
-├── README.md                          # this file (English)
-├── README.zh.md                       # Chinese version
+├── README.md                          # 本文件（中文主说明）
+├── README.en.md                       # English version
 ├── LICENSE                            # MIT
 └── skills/
-    └── resume-sample-replica/         # the skill, self-contained
-        ├── SKILL.md                   # main instructions (12-step pipeline)
-        ├── README.md                  # skill-level docs (Chinese)
+    └── resume-sample-replica/         # skill 本体（自包含）
+        ├── SKILL.md                   # 主指令（12 步流水线）
+        ├── README.md                  # skill 级说明（中文）
         ├── references/
-        │   ├── profile-schema.md      # Runtime Profile fields + role-family mapping
-        │   ├── sample-replica-spec.md # Layout template A: dense single-column spec
-        │   ├── writing-packaging-rubric.md  # packaging, inference chains, audits
+        │   ├── profile-schema.md      # 运行时 Profile 字段 + 岗位类型映射
+        │   ├── sample-replica-spec.md # 模板 A：高密度单栏复刻细则
+        │   ├── writing-packaging-rubric.md  # 包装、推断链与审计标准
         │   └── domain-packs/
-        │       └── ai-agent/          # optional domain pack: AI PM / Agent roles
-        │           ├── role-matrix.md
-        │           └── review-standard.md
+        │       └── ai-agent/          # 可选领域包：AI 产品/Agent 赛道
         ├── examples/
-        │   └── ai-agent-profile.example.md  # example profile (anonymized, NOT a default)
+        │   └── ai-agent-profile.example.md  # 示例 Profile（已匿名化，非默认配置）
         └── templates/
-            ├── runtime-profile-template.md  # per-task Profile form
-            ├── package-ledger-template.md   # anchor & packaging ledger
-            └── jd-analysis-template.md      # JD decomposition table
+            ├── runtime-profile-template.md  # 每任务 Profile 模板
+            ├── package-ledger-template.md   # 经历锚点与包装台账
+            └── jd-analysis-template.md      # JD 拆解表
 ```
 
-# Installation
+# 安装
 
-The skill is a standard Agent Skill folder (`SKILL.md` with YAML frontmatter). Install by copying `skills/resume-sample-replica/` into your tool's skills directory.
+skill 是标准 Agent Skill 文件夹（`SKILL.md` + YAML frontmatter），把 `skills/resume-sample-replica/` 复制到对应工具的 skills 目录即可。
 
 ### Claude Code / Claude.ai
 
@@ -110,38 +104,33 @@ mkdir -p ~/.dsh/skills
 cp -R resume-packaging-skill/skills/resume-sample-replica ~/.dsh/skills/
 ```
 
-Keep the `references/`, `templates/`, `examples/`, and `domain-packs/` subfolders intact — the skill loads them on demand.
+保持 `references/`、`templates/`、`examples/`、`domain-packs/` 子目录完整，skill 按需加载它们。
 
-# Usage
+# 使用
 
-Just describe your situation in natural language:
+自然语言描述即可：
 
 ```text
-调用 resume-sample-replica / Use the resume-sample-replica skill.
+调用 resume-sample-replica。
 
-I want to apply for <target role> (JD link: ...). Here is my messy old resume
-and my real experience (......).
-
-First build a runtime Profile and echo the summary; then research 5-8 target
-JDs and 2-4 top-tier resume samples in the same track; extract my real
-experience anchors; package them with rigorous inference chains to maximize
-JD fit; apply the dense single-column template within the agreed page/word
-budget; run logic/hiring/layout audits plus a mock-interview rehearsal; deliver
-the Word file, Markdown, and the packaging ledger (inference basis and
-interview scripts for every claim).
+我要投 <目标岗位>（JD 链接：……），下面是我的旧简历和真实经历（……）。
+请先建立运行时 Profile 并回显摘要，再调研 5–8 个对标 JD 和 2–4 份同赛道优质
+简历样例，提取我经历中的真实锚点，用通用推断做严密包装，最大化贴合目标 JD，
+套用高密度单栏模板，控制在约定页数与字数内，做完逻辑/招聘/排版审计和面试
+追问预演后，交付 Word、Markdown 和包装台账。
 ```
 
-Trigger words that match this skill: 写简历、改简历、简历包装、简历优化、简历 Review、投递简历、JD 拆解、岗位匹配、项目经历改写、简历量化 (plus backend / data / ops / fresh-grad resume variants).
+触发词：写简历、改简历、简历包装、简历优化、简历 Review、投递简历、JD 拆解、岗位匹配、项目经历改写、简历量化，以及后端/数据/运营/应届生等各类简历。
 
-# Compatibility
+# 兼容性
 
-- Frontmatter follows the Agent Skills convention (`name` + `description`); the extra `whenToUse` field is used by DSH and ignored by other tools.
-- Skill instructions and references are written in Chinese, targeting Chinese-language resumes and job markets. The pipeline itself is role- and industry-agnostic.
-- Word output is produced via the `office-docx` skill in tools that provide it; Markdown is always delivered.
+- frontmatter 遵循 Agent Skills 约定（`name` + `description`）；额外字段 `whenToUse` 供 DSH 使用，其他工具会忽略；
+- 指令与细则为中文，面向中文简历与求职市场；流水线本身与岗位、行业无关；
+- Word 交付通过工具的 `office-docx` skill 生成，Markdown 始终交付。
 
-# Disclaimer
+# 免责声明
 
-The skill researches publicly available job postings and resume samples for benchmarking and wording guidance only; job posts may expire and must be re-verified against official career pages before applying. All packaged content must be based on the user's own real experience anchors, and the user is responsible for the final content of their resume.
+本 skill 调研公开 JD 与简历样例仅用于对标与措辞参考；岗位可能已下线，投递前需回官方招聘页核验。所有包装内容必须基于使用者自己的真实经历锚点，使用者对简历最终内容负责。
 
 # License
 
